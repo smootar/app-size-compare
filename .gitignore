@@ -1,0 +1,44 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+*.xcuserdata
+xcuserdata/
+
+# Android
+*.iml
+.gradle/
+local.properties
+.externalNativeBuild/
+.cxx/
+**/build/
+**/captures/
+**/release-key.jks
+
+# iOS
+**/DerivedData/
+**/Pods/
+ios-native/build/
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Flutter
+flutter/.dart_tool/
+flutter/.packages
+flutter/build/
+flutter/.flutter-plugins
+flutter/.flutter-plugins-dependencies
+flutter/ios/Pods/
+flutter/ios/build/
+
+# React Native
+react-native/node_modules/
+react-native/ios/Pods/
+react-native/ios/build/
+react-native/android/build/
+react-native/android/app/build/
+react-native/android/release-key.jks
+
+# Gradle wrapper jar (keep the properties, not the binary)
+gradle-wrapper.jar
