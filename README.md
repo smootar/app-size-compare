@@ -1,10 +1,43 @@
 # App Size Compare
 
-A side-by-side comparison of minimal "Hello World" apps built with native and cross-platform frameworks for Android and iOS. The goal is to measure the baseline binary size overhead each framework introduces before any application logic is added.
+A comprehensive comparison of mobile app sizes across native and cross-platform frameworks for Android and iOS. This project includes **two app versions** to measure both baseline framework overhead and real-world scaling with features:
+
+1. **Hello World**: Minimal apps to measure baseline framework size
+2. **Profile & Settings**: Full-featured apps with 22 UI components to measure how size scales with functionality
+
+## 📊 Quick Results
+
+### Full-Featured App (Profile & Settings with 22 Components)
+
+| Platform | App Size | vs Native |
+|----------|----------|-----------|
+| **Android Native** | **1.1 MB** | — |
+| **iOS Native** | **944 KB** | — |
+| React Native (Android) | 52 MB | 47× larger |
+| React Native (iOS) | 37 MB | 39× larger |
+| Flutter (Android) | 46 MB | 42× larger |
+| Flutter (iOS) | 15 MB | 16× larger |
+
+**📄 See [size-comparison-results.md](./size-comparison-results.md) for the complete analysis.**
 
 ## The Apps
 
+### Hello World (Baseline)
 All six apps display centered "Hello World" text on a blank screen — nothing more.
+
+### Profile & Settings (Full-Featured)
+All apps include identical functionality with 22 UI components:
+- 3-tab navigation (Profile, Settings, Gallery)
+- Profile card with image, text, buttons
+- Activity list (scrollable)
+- Text inputs with state management
+- Switches, checkboxes, slider controls
+- Progress indicators
+- Image grid (3×2 gallery)
+- Floating action button
+- Bottom sheet modal
+- Alert dialogs
+- Full interactivity and state management
 
 | Directory | Framework | Language | Platform |
 |-----------|-----------|----------|----------|
@@ -13,7 +46,7 @@ All six apps display centered "Hello World" text on a blank screen — nothing m
 | `flutter/` | Flutter 3.41.2 | Dart | Android + iOS |
 | `react-native/` | React Native 0.84.0 | TypeScript | Android + iOS |
 
-## Size Comparison
+## Size Comparison: Hello World (Baseline)
 
 ### Results
 
@@ -49,11 +82,21 @@ iOS (Release .app):
 
 ## Key Takeaways
 
+### Hello World Baseline
 - **iOS Native is the smallest** at 168 KB. SwiftUI has essentially zero framework overhead since it ships as part of the OS.
 - **Android Native is very lean** at 633 KB. Jetpack Compose libraries are bundled in the APK, but R8 strips unused code aggressively.
 - **Flutter is smaller than React Native** on both platforms, especially iOS (12.9 MB vs 36.7 MB). Flutter compiles Dart to native ARM code, while React Native bundles the Hermes JavaScript engine.
 - **React Native is the largest** at 44.9 MB (Android) and 36.7 MB (iOS), primarily due to the Hermes JS engine, React runtime, native bridge, and Yoga layout engine.
 - **Cross-platform frameworks add 40–224x overhead** over native for a zero-functionality app. This is the baseline cost of the runtime before any application code is written.
+
+### Profile & Settings (Full App)
+- **Native apps scale efficiently**: Adding 22 components increased size by 467-776 KB (74-462%)
+- **Cross-platform apps scale better**: Only 16% increase from Hello World due to large framework baseline already included
+- **Flutter is most efficient cross-platform**: 46 MB (Android) and 15 MB (iOS) — smallest cross-platform option
+- **React Native iOS shows exceptional scaling**: Only 0.8% size increase (300 KB) from Hello World to full app
+- **Size per component**: Native apps average 21-35 KB/component, cross-platform averages 14 KB to 323 KB/component depending on platform
+
+**📊 Full analysis with detailed metrics: [size-comparison-results.md](./size-comparison-results.md)**
 
 ## Build Details
 
